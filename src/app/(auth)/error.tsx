@@ -1,0 +1,32 @@
+"use client"
+
+import { useEffect } from "react"
+import { AlertTriangle } from "lucide-react"
+import { Button } from "@/components/ui/button"
+
+export default function AuthError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string }
+  reset: () => void
+}) {
+  useEffect(() => {
+    console.error(error)
+  }, [error])
+
+  return (
+    <div className="flex flex-col items-center justify-center py-12 text-center">
+      <div className="mb-4 text-muted-foreground">
+        <AlertTriangle className="h-12 w-12" />
+      </div>
+      <h2 className="text-lg font-semibold">Could not load this page</h2>
+      <p className="mt-1 max-w-sm text-sm text-muted-foreground">
+        {error.message || "Please reload the page and try again."}
+      </p>
+      <Button onClick={reset} className="mt-4 rounded-full px-4">
+        Try Again
+      </Button>
+    </div>
+  )
+}

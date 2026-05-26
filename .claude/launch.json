@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ryoko-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["node_modules/next/dist/bin/next", "dev"],
+      "port": 3000,
+      "env": {
+        "PATH": "/Users/inventor/.nvm/versions/node/v22.19.0/bin:/usr/bin:/bin"
+      }
+    }
+  ]
+}
